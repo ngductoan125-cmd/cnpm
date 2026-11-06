@@ -2,6 +2,8 @@ const path = require('path');
 const express = require('express');
 const session = require('express-session');
 
+const authRoutes = require('./routes/authRoutes');
+
 const app = express();
 
 // View engine setup
@@ -36,5 +38,8 @@ app.use((req, res, next) => {
 app.get('/health', (req, res) => {
   res.json({ status: 'ok', app: 'ShoeStore' });
 });
+
+// API Routes
+app.use('/api/auth', authRoutes);
 
 module.exports = app;
