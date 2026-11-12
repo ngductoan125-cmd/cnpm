@@ -3,6 +3,8 @@ const express = require('express');
 const session = require('express-session');
 
 const authRoutes = require('./routes/authRoutes');
+const productRoutes = require('./routes/productRoutes');
+const viewRoutes = require('./routes/viewRoutes');
 
 const app = express();
 
@@ -41,5 +43,9 @@ app.get('/health', (req, res) => {
 
 // API Routes
 app.use('/api/auth', authRoutes);
+app.use('/api', productRoutes);
+
+// Web View Routes (EJS)
+app.use(viewRoutes);
 
 module.exports = app;
