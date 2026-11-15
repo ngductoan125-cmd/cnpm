@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title || 'AESHOP - Trang chủ' %></title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="/assets/css/styles.css">
+    <link rel="stylesheet" href="/assets/css/responsive.css">
+    <link rel="stylesheet" href="/assets/font/themify-icons-font/themify-icons/themify-icons.css">
+</head>
+<body>
+    <%- include('partials/header') %>
+
+    <div id="slider"></div>
+
+    <div id="content">
+        <div class="container-content">
+            <div class="content-1 center-content">
+                <a class="gener" href="/products?brand=NIKE">
+                    <h2 class="sub-name">GIÀY NIKE</h2>
+                </a>
+                <a class="gener" href="/products?brand=ADIDAS">
+                    <h2 class="sub-name">GIÀY ADIDAS</h2>
+                </a>
+                <a class="gener" href="/products?brand=PUMA">
+                    <h2 class="sub-name">GIÀY PUMA</h2>
+                </a>
+            </div>
+
+            <div class="content-2 center-content">
+                <div class="content-2-1">
+                    <h2 class="title-1">HÀNG CAO CẤP
+                        <a class="sub-title-1" href="/products?brand=NIKE"> HOT NHẤT</a>
+                    </h2>
+                </div>
+            </div>
+
+            <div class="content-3 grid-template space-margin"></div>
+
+            <div class="content-4 center-content">
+                <div class="content-4-1">
+                    <h2 class="title-1">HÀNG CAO CẤP
+                        <a class="sub-title-1" href="/products?brand=ADIDAS"> BÁN CHẠY NHẤT</a>
+                    </h2>
+                </div>
+            </div>
+
+            <div class="content-5 grid-template"></div>
+
+            <section class="content-6">
+                <section class="container-content">
+                    <div class="text">
+                        <div class="text-1">
+                            <p class="sub-texr-1">Hơn 5 năm phát triển, AESHOP luôn mang đến những mẫu giày chất lượng tốt nhất với giá cả hợp lí nhất đến tay người tiêu dùng với hệ thống cửa hàng hàng đầu Việt Nam</p>
+                        </div>
+                        <div class="text-2">
+                            <h2 class="part1-text-2">1 534 094</h2>
+                            <p class="sub-part1">Số Sản Phẩm Đã Bán</p>
+                        </div>
+                        <div class="text-2">
+                            <h2 class="part1-text-2">756 534</h2>
+                            <p class="sub-part1">Khách Hàng Đã Mua</p>
+                        </div>
+                    </div>
+                </section>
+            </section>
+        </div>
+    </div>
+
+    <div class="news-list">
+        <a class="news-item" href="https://vnexpress.net/vi-sao-giay-dior-nike-duoc-tin-do-san-lung-4126180.html" target="_blank" rel="noopener noreferrer">
+            <img src="/assets/img/news2.jpg" alt="Tin tức giày">
+            <h3>Vì sao giày Dior Nike được tín đồ săn lùng</h3>
+            <p>XEM CHI TIẾT...</p>
+        </a>
+        <a class="news-item" href="https://vov.vn/giai-tri/thoi-trang/stylist-tiet-lo-8-xu-huong-giay-thinh-hanh-trong-nam-2024-post1071180.vov" target="_blank" rel="noopener noreferrer">
+            <img src="/assets/img/news3.jpg" alt="Xu hướng giày">
+            <h3>Stylist tiết lộ 8 xu hướng giày thịnh hành</h3>
+            <p>XEM CHI TIẾT...</p>
+        </a>
+    </div>
+
+    <%- include('partials/footer') %>
+    <script src="/assets/js/index-products.js"></script>
+</body>
+</html>
