@@ -1,0 +1,32 @@
+<div id="header">
+    <div class="container-header">
+        <div class="sub-img">
+            <a href="/">
+                <img src="/assets/img/img2.png" alt="AESHOP Logo" id="logo">
+            </a>
+        </div>
+        <ul class="nav-list">
+            <li><a href="/products?brand=NIKE">NIKE</a></li>
+            <li><a href="/products?brand=ADIDAS">ADIDAS</a></li>
+            <li><a href="/products?brand=PUMA">PUMA</a></li>
+            <li><a href="/products">TẤT CẢ</a></li>
+        </ul>
+        <div class="search-icon">
+            <button id="searchToggle" class="icon-btn" aria-label="Tìm kiếm"><i class="ti-search"></i></button>
+
+            <div id="searchBox" class="search-box" style="display:none;">
+                <input id="searchInput" type="search" placeholder="Tìm sản phẩm, thương hiệu..." autocomplete="off">
+                <div id="searchResults" class="search-results" role="listbox"></div>
+            </div>
+
+            <button id="cartBtn" class="icon-btn" aria-label="Giỏ hàng">
+                <i class="ti-shopping-cart"></i>
+                <span id="cartBadge" class="cart-badge" style="display:none;">0</span>
+            </button>
+            <div id="userIcon" style="position: relative; cursor: pointer;"></div>
+        </div>
+    </div>
+</div>
+<script>
+    window.__CURRENT_USER__ = <%- JSON.stringify(typeof currentUser !== 'undefined' ? currentUser : null) %>;
+</script>
