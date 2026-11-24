@@ -1,4 +1,4 @@
-﻿const express = require('express');
+const express = require('express');
 const session = require('express-session');
 const request = require('supertest');
 const bcrypt = require('bcrypt');
@@ -144,5 +144,105 @@ describe('Products & Admin Stock API (US02, US03, US06)', () => {
 
     const notFound = await request(app).get('/api/products/does-not-exist');
     expect(notFound.statusCode).toBe(404);
+  });
+
+  test('Admin endpoints reject unauthenticated (401) and non-admin (403) requests', async () => {
+    const anonRes = await request(app).post('/api/admin/products').send({
+      name: 'New Shoe',
+      brand: 'NIKE',
+      price: 500000,
+    });
+    expect(anonRes.statusCode).toBe(401);
+
+    const custAgent = request.agent(app);
+    await custAgent.post('/api/auth/login').send({
+      username: 'cust1',
+      password: 'Customer123!',
+    });
+    const custRes = await custAgent.post('/api/admin/products').send({
+      name: 'New Shoe',
+      brand: 'NIKE',
+      price: 500000,
+    });
+    expect(custRes.statusCode).toBe(403);
+  });
+
+  test('Admin can create, update, toggle product, upsert variants, and update variant stock (US06)', async () => {
+    const adminAgent = request.agent(app);
+    await adminAgent.post('/api/auth/login').send({
+      username: 'admin1',
+      password: 'Admin123!',
+    });
+
+    // 1. Create product with initial variants
+    const createRes = await adminAgent.post('/api/admin/products').send({
+      id: 'p_new',
+      name: 'Vans Old Skool',
+      brand: 'VANS',
+      price: 1000000,
+      discount: 20,
+      image: '/img/vans.jpg',
+      description: 'Skate shoe',
+      variants: [
+        { size: 40, color: 'Black', stock: 10 },
+        { size: 41, color: 'White', stock: 5 },
+      ],
+    });
+    expect(createRes.statusCode).toBe(201);
+    expect(createRes.body.product.id).toBe('p_new');
+    expect(createRes.body.product.finalPrice).toBe(800000);
+    expect(createRes.body.product.variants).toHaveLength(2);
+
+    // 2. Update product fields
+    const updateRes = await adminAgent.put('/api/admin/products/p_new').send({
+      name: 'Vans Old Skool Pro',
+      price: 1200000,
+      discount: 10,
+    });
+    expect(updateRes.statusCode).toBe(200);
+    expect(updateRes.body.product.name).toBe('Vans Old Skool Pro');
+    expect(updateRes.body.product.finalPrice).toBe(1080000);
+
+    // 3. Toggle is_active (true -> false -> true)
+    const toggleOff = await adminAgent.patch('/api/admin/products/p_new/toggle');
+    expect(toggleOff.statusCode).toBe(200);
+    expect(toggleOff.body.product.isActive).toBe(false);
+
+    const publicAfterHide = await request(app).get('/api/products/p_new');
+    expect(publicAfterHide.statusCode).toBe(404);
+
+    const toggleOn = await adminAgent.patch('/api/admin/products/p_new/toggle');
+    expect(toggleOn.statusCode).toBe(200);
+    expect(toggleOn.body.product.isActive).toBe(true);
+
+    // 4. Add & upsert variant
+    const addVariant = await adminAgent.post('/api/admin/products/p_new/variants').send({
+      size: 42,
+      color: 'Navy',
+      stock: 7,
+    });
+    expect(addVariant.statusCode).toBe(200);
+    expect(addVariant.body.variant.stock).toBe(7);
+
+    const upsertVariant = await adminAgent.post('/api/admin/products/p_new/variants').send({
+      size: 42,
+      color: 'Navy',
+      stock: 15,
+    });
+    expect(upsertVariant.statusCode).toBe(200);
+    expect(upsertVariant.body.variant.id).toBe(addVariant.body.variant.id);
+    expect(upsertVariant.body.variant.stock).toBe(15);
+
+    // 5. Update variant stock (valid & invalid)
+    const badStock = await adminAgent
+      .put(`/api/admin/variants/${addVariant.body.variant.id}/stock`)
+      .send({ stock: -5 });
+    expect(badStock.statusCode).toBe(400);
+
+    const goodStock = await adminAgent
+      .put(`/api/admin/variants/${addVariant.body.variant.id}/stock`)
+      .send({ stock: 0 });
+    expect(goodStock.statusCode).toBe(200);
+    expect(goodStock.body.variant.stock).toBe(0);
   });
 });
