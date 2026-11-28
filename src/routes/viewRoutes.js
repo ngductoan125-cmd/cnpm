@@ -38,4 +38,23 @@ router.get('/register', (req, res) => {
   return res.render('register', { title: 'Đăng ký - AESHOP' });
 });
 
+// Checkout page
+router.get('/checkout', (req, res) => {
+  if (!req.session || !req.session.user) {
+    return res.redirect('/login');
+  }
+  return res.render('checkout', { title: 'Thanh toán - AESHOP' });
+});
+
+// Admin dashboard (Admin role required)
+router.get('/admin', (req, res) => {
+  if (!req.session || !req.session.user) {
+    return res.redirect('/login');
+  }
+  if (req.session.user.role !== 'admin') {
+    return res.status(403).redirect('/');
+  }
+  return res.render('admin', { title: 'Admin Dashboard - AESHOP' });
+});
+
 module.exports = router;
