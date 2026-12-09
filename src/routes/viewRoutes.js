@@ -46,6 +46,14 @@ router.get('/checkout', (req, res) => {
   return res.render('checkout', { title: 'Thanh toán - AESHOP' });
 });
 
+// Customer profile & order history
+router.get('/profile', (req, res) => {
+  if (!req.session || !req.session.user) {
+    return res.redirect('/login');
+  }
+  return res.render('profile', { title: 'Hồ sơ cá nhân - AESHOP' });
+});
+
 // Admin dashboard (Admin role required)
 router.get('/admin', (req, res) => {
   if (!req.session || !req.session.user) {

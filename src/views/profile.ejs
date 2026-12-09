@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title || 'Hồ sơ cá nhân - AESHOP' %></title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="/assets/css/styles.css">
+    <link rel="stylesheet" href="/assets/css/responsive.css">
+    <link rel="stylesheet" href="/assets/font/themify-icons-font/themify-icons/themify-icons.css">
+    <style>
+        body { background: #f5f5f5; }
+        .profile-container { max-width: 1100px; margin: 100px auto 50px; padding: 20px; }
+        .profile-header { background: white; padding: 24px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+        .profile-info h1 { font-size: 24px; color: #222; margin-bottom: 10px; }
+        .profile-info p { color: #555; margin: 6px 0; font-size: 14px; }
+        .profile-avatar { width: 80px; height: 80px; background: #111; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 32px; flex-shrink: 0; }
+        .orders-section { background: white; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 24px; }
+        .orders-section h2 { font-size: 20px; color: #222; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 2px solid #f0f0f0; }
+        .order-item { padding: 18px; border: 1px solid #e5e5e5; border-radius: 8px; margin-bottom: 14px; background: #fafafa; }
+        .order-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+        .order-status { padding: 5px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; }
+        .order-status.pending { background: #fff3cd; color: #856404; }
+        .order-status.shipping { background: #cfe2ff; color: #084298; }
+        .order-status.delivered { background: #d4edda; color: #155724; }
+        .order-status.cancelled { background: #f8d7da; color: #721c24; }
+        .order-summary { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding-top: 12px; border-top: 1px solid #e5e5e5; margin-top: 12px; }
+        .btn-cancel-order { padding: 8px 14px; background: #e74c3c; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13px; }
+        .btn-cancel-order:hover { background: #c0392b; }
+    </style>
+</head>
+<body>
+    <%- include('partials/header') %>
+
+    <div class="profile-container">
+        <div class="profile-header">
+            <div class="profile-info">
+                <h1 id="userName">Đang tải...</h1>
+                <p><i class="fa-solid fa-envelope"></i> Email: <span id="userEmail">-</span></p>
+                <p><i class="fa-solid fa-phone"></i> SĐT: <span id="userPhone">-</span></p>
+                <p><i class="fa-solid fa-location-dot"></i> Địa chỉ: <span id="userAddress">-</span></p>
+            </div>
+            <div class="profile-avatar">
+                <i class="fa-solid fa-user"></i>
+            </div>
+        </div>
+
+        <div class="orders-section">
+            <h2>Lịch sử đơn hàng</h2>
+            <div id="profileAlert" style="display:none;padding:10px 14px;border-radius:6px;margin-bottom:14px;font-size:14px;"></div>
+            <div id="ordersContainer">
+                <p style="color:#666;">Đang tải đơn hàng...</p>
+            </div>
+        </div>
+    </div>
+
+    <%- include('partials/footer') %>
+    <script src="/assets/js/profile.js"></script>
+</body>
+</html>
